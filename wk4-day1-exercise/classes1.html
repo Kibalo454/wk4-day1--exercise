@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Function as Class</h2>
+
+<script> 
+function Person() {
+    this.firstName = "unknown";
+    this.lastName = "unknown";
+}
+
+// Create object 1
+var p1 = new Person();
+p1.firstName = "Alex";
+p1.lastName = "Smith";
+alert("Person 1: " + p1.firstName + " " + p1.lastName);
+
+// Create object 2
+var p2 = new Person();
+p2.firstName = "Blair";
+p2.lastName = "Johnson";
+alert("Person 2: " + p2.firstName + " " + p2.lastName);
+
+// Optional: also show results on page
+document.write("Person 1: " + p1.firstName + " " + p1.lastName + "<br>");
+document.write("Person 2: " + p2.firstName + " " + p2.lastName);
+</script>
+
+</body>
+</html>

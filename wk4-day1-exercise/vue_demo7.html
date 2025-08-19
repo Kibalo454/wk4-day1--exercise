@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VUE Demo - Local Components</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+</head>
+<body>
+
+    <div id="component1">
+        <mycomponent1></mycomponent1>
+    </div>
+
+    <div id="component2">
+        <mycomponent2></mycomponent2>
+    </div>
+
+    <div id="component3">
+        <!-- Requirement: This will not render because mycomponent2 is local to vm2 -->
+        <mycomponent2></mycomponent2>
+    </div>
+
+<script>
+    // Vue instance 1 with its local component
+    var vm1 = new Vue({
+        el: '#component1',
+        components: {
+            'mycomponent1': {
+                template: '<div><h2>Hello from Local Component 1</h2></div>'
+            }
+        }
+    });
+
+    // Vue instance 2 with its own local component
+    var vm2 = new Vue({
+        el: '#component2',
+        components: {
+            'mycomponent2': {
+                template: '<div><p>This is Local Component 2</p></div>'
+            }
+        }
+    });
+
+    // Vue instance 3 has no local components registered
+    var vm3 = new Vue({
+        el: '#component3'
+    });
+</script>
+    
+</body>
+</html>

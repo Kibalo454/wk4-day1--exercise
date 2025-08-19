@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Objects</h2>
+
+<p id="schoolInfo"></p>
+
+<script>
+let school = { 
+    name: 'WestCliff Bootcamp', 
+    displayInfo : function(){ 
+        return this.name.split(" ")[0];
+    } 
+}; 
+
+document.getElementById("schoolInfo").innerHTML = school.displayInfo();
+</script>
+
+</body>
+</html>

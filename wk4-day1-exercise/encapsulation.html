@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Encapsulation</h2>
+
+<script>
+// Encapsulation Technique 1: closure scope
+function createCircle(radius) {
+  return {
+      area: function() {
+          return radius * radius * Math.PI;
+      }
+  }
+};
+
+var circle1 = createCircle(3); // pass radius
+console.log("Circle1 area:", circle1.area());
+
+// Encapsulation Technique 2: private variables
+function createCirclePrivate(radius) {
+    var diameter = radius * 2;
+
+    return {
+        area: function() {
+            return radius * radius * Math.PI;
+        },
+        circumference: function() {
+            return diameter * Math.PI;
+        }
+    }
+};
+
+var circle2 = createCirclePrivate(3); // pass radius
+console.log("Circle2 area:", circle2.area());
+console.log("Circle2 circumference:", circle2.circumference());
+
+// Optional: also show results on page
+document.write(`Circle1 area: ${circle1.area()}<br>`);
+document.write(`Circle2 area: ${circle2.area()}<br>`);
+document.write(`Circle2 circumference: ${circle2.circumference()}`);
+</script>
+
+</body>
+</html>

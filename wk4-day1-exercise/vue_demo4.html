@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VUE Demo - Global Component</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+</head>
+<body>
+
+<div id="component1">
+    <!-- Use the global component -->
+    <greet-box></greet-box>
+</div>
+
+<script>
+    // Register a global component
+    Vue.component('greet-box', {
+        template: '<div><h3>Hello from a Global Component!</h3></div>'
+    });
+
+    // Create Vue instance
+    new Vue({
+        el: '#component1'
+    });
+</script>
+    
+</body>
+</html>

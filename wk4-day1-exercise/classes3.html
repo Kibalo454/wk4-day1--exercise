@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Function as Class</h2>
+
+<script> 
+function Person(firstName, lastName, age) {
+    // Assign parameters to object properties
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.age = age;
+
+    // Method
+    this.getFullName = function () {
+        return this.firstName + " " + this.lastName + " (" + this.age + ")";
+    };
+}
+
+// Create object 1
+var person1 = new Person("Steve", "Jobs", 56);
+alert(person1.getFullName());
+
+// Create object 2
+var person2 = new Person("Bill", "Gates", 68);
+alert(person2.getFullName());
+
+// Optional: also write to page
+document.write("Person 1: " + person1.getFullName() + "<br>");
+document.write("Person 2: " + person2.getFullName());
+</script>
+
+</body>
+</html>
